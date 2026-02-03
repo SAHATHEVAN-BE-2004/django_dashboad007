@@ -1,0 +1,27 @@
+{% include 'header.html' %}
+
+<h1>Create Product</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <div>
+        <label for="product_name" class="form-control">Product Name:</label>
+        <input type="text" name="product_name" value="{{ product.product_name|default:'' }}" class="form-control" id="product_name" placeholder="product name">
+    </div>
+    <div>
+        <label for="quantity"  class="form-control">Quantity:</label>
+        <input type="number" name="quantity" value="{{ product.quantity|default:'' }}" class="form-control" id="quantity">
+    </div>
+
+    <div>
+        <label for="price" class="form-control">Price:</label>
+        <input type="number" name="price" value="{{ product.price|default:'' }}" class="form-control" id="price" placeholder="price">
+    </div>
+    <button type="submit">Submit</button>
+
+    </form>
+    
+
+
+
+{% include 'footer.html' %}

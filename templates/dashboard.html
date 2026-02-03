@@ -1,0 +1,38 @@
+{% include "header.html" %}
+
+
+<h1>Nandhu and Sahathevan</h1>
+
+<table class="table  table-striped">
+  <thead>
+    <tr>
+      <th scope="col">Id</th>
+      <th scope="col">product Name</th>
+      <th scope="col">Quantity</th>
+      <th scope="col">Price</th>
+      <th scope="col">Update</th>
+      <th scope="col">Delete</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for x in products %}
+    <tr>
+      <th scope="row">{{ x.id }}</th>
+      <td>{{ x.product_name }}</td>
+      <td>{{ x.quantity }}</td>
+      <td>{{ x.price }}</td>
+      <td>
+        <a href="{% url 'create_product' x.id %}" >Edit</a>
+      </td>
+      <td>
+        <a href="{% url 'delete_product' x.id %}">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+
+
+
+{% include "footer.html" %}

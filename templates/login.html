@@ -1,0 +1,22 @@
+{% include "header.html" %}
+
+
+
+
+<h1>login</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <div class="">
+        <label for="email">email:</label>
+        <input type="text" id="email" name="email" placeholder="Enter your Email">
+    </div>
+    <div class="">
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" placeholder="************">
+    </div>
+
+    <button type="submit">Submit</button>
+</form>
+
+{% include "footer.html" %}
